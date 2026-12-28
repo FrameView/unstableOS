@@ -6,10 +6,10 @@ mkdir -p isodir
 mkdir -p isodir/boot
 mkdir -p isodir/boot/grub
 
-cp $SYSROOT/boot/myos.kernel isodir/boot/myos.kernel
+cp $SYSROOT/boot/unstableos.kernel isodir/boot/unstableos.kernel
 cat > isodir/boot/grub/grub.cfg << EOF
-menuentry "myos" {
-	multiboot /boot/myos.kernel
+menuentry "unstableos" {
+	multiboot /boot/unstableos.kernel
 }
 EOF
-grub-mkrescue -o myos.iso isodir
+grub-mkrescue -o unstableos.iso isodir
